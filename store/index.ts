@@ -3,7 +3,9 @@ import createWebStorage from "redux-persist/lib/storage/createWebStorage";
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import persistStore from "redux-persist/lib/persistStore";
 import { useDispatch } from "react-redux";
-
+import authReducer from "./slices/authSlice";
+import productReducer from "./slices/authSlice";
+import cartReducer from "./slices/cartSlice";
 const createNooStorage = () => {
   return {
     getItem() {
@@ -27,7 +29,11 @@ const persistConfig = {
   storage,
   whiteList: [],
 };
-const rootReducer = combineReducers({});
+const rootReducer = combineReducers({
+  auth: authReducer,
+  products: productReducer,
+  cart: cartReducer,
+});
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const store = configureStore({

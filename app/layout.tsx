@@ -6,7 +6,6 @@ import Footer from "@/components/shared/Footer";
 
 import Providers from "@/providers";
 
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -15,12 +14,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className={`min-h-screen ${inter.variable} ${lora.variable}`}>
         <>
-        {/* Header */}
-        <Header />
-        <Providers>{children}</Providers>
-        {/* Footer */}
-        <Footer />
-        
+          {/* Header */}
+          <Providers>
+            <Header />
+            {children}
+            {/* Footer */}
+            <Footer />
+          </Providers>
         </>
       </body>
     </html>
