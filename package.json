@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
+    "axios": "^1.22.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide": "^1.87.0",

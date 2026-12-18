@@ -16,8 +16,7 @@
 
   /* Action */
   --action-primary: #3c5446;
-
-  
+  --action-hover: #2C4336;
 }
 
 @theme inline {

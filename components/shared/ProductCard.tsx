@@ -4,36 +4,43 @@ import Image from "next/image";
 import { Button } from "../ui/button";
 import { Heart, Star } from "lucide-react";
 import { clsx } from "cn";
+import { IProductImage } from "@/types/productImage";
 
 interface IProductCardProps {
   data: {
     imgUrl: string;
     alt?: string;
     price: number;
-    newPrice?: number;
+    newPrice?: number | null;
     categoryName: string;
     title: string;
     rating: number;
     numberOfsell: number;
     isBestseller: boolean;
     isNewProduct: boolean;
+    images: IProductImage;
   };
   isFav?: boolean;
 }
 
 function ProductCard({ data, isFav }: IProductCardProps) {
   return (
-    <Card className="relative">
+    <Card className="relative  h-full flex flex-col ">
       <div className="relative">
         <Image
-          src={data.imgUrl}
-          alt={data.alt ?? "unkwon"}
-          className=" rounded-md  w-full h-55  object-cover"
+          loading="lazy"
+          width={600}
+          height={600}
+          src={data.images.url}
+          alt={data.alt ?? "Unknown product"}
+          className="h-80 w-full rounded-md object-cover"
         />
         <div
           className={clsx(
             "absolute top-1.5 left-0 right-0 px-1.5 flex items-center",
-            data.isBestseller || data.isNewProduct ? "justify-between" : "justify-end",
+            data.isBestseller || data.isNewProduct
+              ? "justify-between"
+              : "justify-end",
           )}
         >
           {data.isBestseller ? (
@@ -59,34 +66,38 @@ function ProductCard({ data, isFav }: IProductCardProps) {
           ) : null}
         </div>
       </div>
-      <CardHeader className="space-y-1 px-0!">
-        <h5 className="text-secondary text-xs font-medium">
-          {data.categoryName}
-        </h5>
-        <CardTitle className="text-primary text-xl">{data.title}</CardTitle>
-        <div className="text-secondary flex items-center gap-2">
-          <Star className="size-5" />
-          <p className="text-sm">{data.rating}</p>
-          <p className="text-sm">({data.numberOfsell})</p>
-        </div>
-        <div className="flex items-center gap-2">
-          {data.newPrice ? (
-            <p className="text-primary">${data.newPrice}</p>
-          ) : null}
-          <p
-            className={clsx(
-              data.newPrice ? "line-through text-secondary" : "text-primary",
-            )}
-          >
-            ${data.price}
-          </p>
-        </div>
-      </CardHeader>
-      <CardFooter className="border-t-0 px-0!">
-        <Button className="w-full" variant={"outline"}>
-          Add to cart
-        </Button>
-      </CardFooter>
+      <div className="h-full flex flex-col justify-between">
+        <CardHeader className="space-y-1 mb-4  flex flex-col justify-between px-0!">
+          <h5 className="text-secondary text-xs font-medium">
+            {data.categoryName}
+          </h5>
+          <CardTitle className="md:truncate md:w-[22ch]  text-primary text-xl" title={data.title}>
+            {data.title}
+          </CardTitle>
+          <div className="text-secondary flex items-center gap-1">
+            <Star className="size-5 text-secondary" />
+            <p className="text-sm">{data.rating}</p>
+            <p className="text-sm">({data.numberOfsell})</p>
+          </div>
+          <div className="flex items-center gap-2">
+            {data.newPrice ? (
+              <p className="text-primary">${data.newPrice}</p>
+            ) : null}
+            <p
+              className={clsx(
+                data.newPrice ? "line-through text-secondary" : "text-primary",
+              )}
+            >
+              ${data.price}
+            </p>
+          </div>
+        </CardHeader>
+        <CardFooter className="border-t-0 px-0!">
+          <Button className="w-full" variant={"outline"}>
+            Add to cart
+          </Button>
+        </CardFooter>
+      </div>
     </Card>
   );
 }

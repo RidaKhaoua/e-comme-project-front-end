@@ -13,6 +13,7 @@ import useAuth from "@/features/auth/hooks/useAuth";
 function Header() {
   const { totalItems } = useCart();
   const { isAuthenticated, isLoading } = useAuth();
+
   return (
     <div>
       <div className="flex items-center justify-center bg-surface-accent-tint text-text-secondary h-7 text-xs">
@@ -38,7 +39,7 @@ function Header() {
                   // Call component profile
                   ""
                 ) : (
-                  <Link href={"#"}>
+                  <Link href={"/login"}>
                     <User className="size-5 text-action-primary" />
                   </Link>
                 )}

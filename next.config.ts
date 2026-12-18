@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images:{
+    remotePatterns:[
+      {
+        protocol: "https",
+        hostname: "ik.imagekit.io",
+        pathname: "/dkcjoiln0/**",
+      }
+    ]
+  }
 };
 
 export default nextConfig;
