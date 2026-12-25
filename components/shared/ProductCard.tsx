@@ -25,7 +25,7 @@ interface IProductCardProps {
 
 function ProductCard({ data, isFav }: IProductCardProps) {
   return (
-    <Card className="relative  h-full flex flex-col ">
+    <Card data-testid="product-card" className="relative  h-full flex flex-col ">
       <div className="relative">
         <Image
           loading="lazy"
@@ -57,6 +57,7 @@ function ProductCard({ data, isFav }: IProductCardProps) {
 
           {isFav ? (
             <Button
+            aria-label="fav-btn"
               className="border-border-subtle! bg-surface-base!"
               variant={"outline"}
               size={"icon"}
@@ -76,14 +77,15 @@ function ProductCard({ data, isFav }: IProductCardProps) {
           </CardTitle>
           <div className="text-secondary flex items-center gap-1">
             <Star className="size-5 text-secondary" />
-            <p className="text-sm">{data.rating}</p>
-            <p className="text-sm">({data.numberOfsell})</p>
+            <p aria-label="product-rating" className="text-sm">{data.rating}</p>
+            <p aria-label="product-numberOfSell" className="text-sm">({data.numberOfsell})</p>
           </div>
           <div className="flex items-center gap-2">
             {data.newPrice ? (
-              <p className="text-primary">${data.newPrice}</p>
+              <p aria-label="product-new-price" className="text-primary">${data.newPrice}</p>
             ) : null}
             <p
+            aria-label="product-price"
               className={clsx(
                 data.newPrice ? "line-through text-secondary" : "text-primary",
               )}

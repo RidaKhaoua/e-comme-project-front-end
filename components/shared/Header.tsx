@@ -12,7 +12,7 @@ import useAuth from "@/features/auth/hooks/useAuth";
 
 function Header() {
   const { totalItems } = useCart();
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated } = useAuth();
 
   return (
     <div>
@@ -23,9 +23,9 @@ function Header() {
         <Container className="flex-1">
           <div className=" flex items-center justify-between py-2 relative">
             {/* Menu mobile */}
-            <Menu />
+            <Menu  />
             {/* Logo */}
-            <Logo />
+            <Logo />  
             {/* Navbar */}
             <Navbar />
             {/* Utility Navigation */}
@@ -39,12 +39,12 @@ function Header() {
                   // Call component profile
                   ""
                 ) : (
-                  <Link href={"/login"}>
+                  <Link href={"/login"} aria-label="Login">
                     <User className="size-5 text-action-primary" />
                   </Link>
                 )}
 
-                <Link href={"#"}>
+                <Link href={"#"} aria-label="shopping-cart">
                   <div className="relative ">
                     <div className="absolute -top-2 -right-2 h-4 w-4 rounded-full bg-action-primary text-surface-base text-xs flex items-center justify-center">
                       {totalItems > 9 ? "+9" : totalItems}
