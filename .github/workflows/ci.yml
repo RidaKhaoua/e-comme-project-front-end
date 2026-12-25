@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [staging, main, feature/**]
+    branches: [staging, main, "feature/**""]
   pull_request:
     branches: [staging, main]
 
@@ -12,13 +12,13 @@ jobs:
 
     steps:
       - name: Checkout code
-      - uses: actions/checkout@v4
+      - use: actions/checkout@v4
 
       - name: Setup pnpm
-      - uses: pnpm/action-setup@v4
+      - use: pnpm/action-setup@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        use: actions/setup-node@v4
         with: 
           node-version: 20
           cache: "pnpm"
