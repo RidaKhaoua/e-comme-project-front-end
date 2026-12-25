@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./test/setup.ts"],
+    pool:"threads",
     globals: true,
     clearMocks: true,
     coverage: {

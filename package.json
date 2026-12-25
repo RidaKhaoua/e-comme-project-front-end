@@ -10,7 +10,12 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:ui": "vitest --ui",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "pnpm": {
+      "overrides": {
+        "undici": "^7.0.0"
+      }
+    }
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
