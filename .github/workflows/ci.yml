@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [staging, main, "feature/**""]
+    branches: [staging, main, "feature/**"]
   pull_request:
     branches: [staging, main]
 
@@ -12,17 +12,19 @@ jobs:
 
     steps:
       - name: Checkout code
-      - use: actions/checkout@v4
+        uses: actions/checkout@v4
 
       - name: Setup pnpm
-      - use: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
 
       - name: Setup Node.js
-        use: actions/setup-node@v4
-        with: 
+        uses: actions/setup-node@v4
+        with:
           node-version: 20
           cache: "pnpm"
-      
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
