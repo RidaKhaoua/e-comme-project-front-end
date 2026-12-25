@@ -7,20 +7,20 @@ import IMAGE2 from "../../assets/images/Quiet_dining_room.svg";
 
 import Image from "next/image";
 import HeadingSection from "@/components/shared/HeadingSection";
-import {
-  BESTSELLERS,
-  CATEGORIES,
-  NEW_ARRIVALS,
-  TESTIMONIAL,
-} from "@/constants";
-import ProductCard from "@/components/shared/ProductCard";
+import {  TESTIMONIAL } from "@/constants";
+
 import Testimonial from "@/components/shared/Testimonial";
 import { Input } from "@/components/ui/input";
-export const instant = false
+import ProductSection from "@/features/products/components/ProductSection";
+import { Suspense } from "react";
+import { ProductSkeleton } from "@/components/shared/ProductSkeleton";
+import CategoriesSection from "@/features/categories/components/CategoriesSection";
+import CategorySkeleton from "@/components/CategorySkeleton";
+export const instant = false;
 
-export default function Home() {
+export default async function Home() {
   return (
-    <main>
+    <main className="min-h-full">
       <section className="py-6">
         <Container>
           <div className="md:flex md:items-stretch md:min-h-150 rounded-md overflow-hidden bg-surface-editorial">
@@ -67,7 +67,7 @@ export default function Home() {
           </div>
         </Container>
       </section>
-      <section id="featured_categories py-6">
+      <section id="featured_categories" className="py-6">
         <Container>
           <HeadingSection
             title="THE COLLECTION"
@@ -75,40 +75,22 @@ export default function Home() {
             link="/categories"
             linkName="View all"
           />
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6 space-y-2 xl:space-y-0">
-            {CATEGORIES.map((cat, index) => (
-              <Link key={index} href={cat.href}>
-                <div className=" space-y-1">
-                  <Image
-                    className="object-contain rounded-m w-full"
-                    alt={cat.name}
-                    src={cat.imgUrl}
-                  />
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm text-primary font-semibold">
-                      {cat.name}
-                    </p>
-                    <MoveRight className="size-4 text-primary" />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <Suspense fallback={<CategorySkeleton/>}>
+            <CategoriesSection />
+          </Suspense>
         </Container>
       </section>
-      <section id="best_seller " className="py-6">
+      <section id="products" className="py-6">
         <Container>
           <HeadingSection
             title="THE FAVORITES"
-            subTitle="Bestsellers"
+            subTitle="Products"
             link="/bestsellers"
             linkName="view all"
           />
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6 space-y-2 xl:space-y-0">
-            {BESTSELLERS.map((item) => (
-              <ProductCard key={item.id} data={item} isFav={true} />
-            ))}
-          </div>
+          <Suspense fallback={<ProductSkeleton />}>
+            <ProductSection isProducts={true} />
+          </Suspense>
         </Container>
       </section>
       <section id="studio_promotion" className="py-6">
@@ -146,15 +128,14 @@ export default function Home() {
         <Container>
           <HeadingSection
             title="THE FAVORITES"
-            subTitle="Bestsellers"
+            subTitle="New Arrivals"
             link="/bestsellers"
             linkName="view all"
           />
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6 space-y-2 xl:space-y-0">
-            {NEW_ARRIVALS.map((item) => (
-              <ProductCard key={item.id} data={item} isFav={true} />
-            ))}
-          </div>
+
+          <Suspense fallback={<ProductSkeleton />}>
+            <ProductSection isNewArrivalsProduct={true} />
+          </Suspense>
         </Container>
       </section>
       <section id="testimonial" className="py-6">
@@ -191,13 +172,16 @@ export default function Home() {
             </div>
             <form action="" className="md:flex-1/3 w-full">
               <div className="flex items-center gap-2 w-full">
-              <div className="flex items-center w-full justify-between border border-border-subtle bg-surface-base rounded-md pr-2">
-              <Input placeholder="Email adress" className="border-0 bg-transparent! outline-0! ring-0!"/>
-              <Mail className="text-secondary size-4"/>
-              </div>
-              <div className="">
-              <Button size={"lg"}>subscribe</Button>
-              </div>
+                <div className="flex items-center w-full justify-between border border-border-subtle bg-surface-base rounded-md pr-2">
+                  <Input
+                    placeholder="Email adress"
+                    className="border-0 bg-transparent! outline-0! ring-0!"
+                  />
+                  <Mail className="text-secondary size-4" />
+                </div>
+                <div className="">
+                  <Button size={"lg"}>subscribe</Button>
+                </div>
               </div>
             </form>
           </div>
