@@ -5,5 +5,5 @@ export interface IProductImage {
   isPrimary: boolean;
   position: number;
   productId: string;
-  createdAt: Date;
+  createdAt: string;
 }

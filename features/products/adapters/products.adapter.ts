@@ -1,5 +1,5 @@
 import { ILandingProductsResponse } from "@/services/api/product.service";
-import DEFAULT_Image from "../../../assets/images/Forma_Oak_Stool.svg";
+
 
 export type IProductAdapterData = ReturnType<typeof productAdapter>;
 
@@ -9,7 +9,7 @@ export function productAdapter(data: ILandingProductsResponse) {
     newArrivals: data.newArrivals.map((item) => ({
       id: item.id,
       imgUrl: item.imageUrl,
-      alt: "",
+      alt: item.name,
       price: item.price,
       newPrice: null,
       categoryName: item.category,
@@ -23,7 +23,7 @@ export function productAdapter(data: ILandingProductsResponse) {
     products: data.products.map((item) => ({
       id: item.id,
       imgUrl: item.imageUrl,
-      alt: "",
+      alt: item.name,
       price: item.price,
       newPrice: null,
       categoryName: item.category,

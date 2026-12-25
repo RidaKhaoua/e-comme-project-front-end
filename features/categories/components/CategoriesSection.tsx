@@ -1,3 +1,4 @@
+import CategoryCard from "@/components/CategoryCard";
 import Error from "@/components/shared/Error";
 import { handleApiError } from "@/lib/utils";
 import { categoriesService } from "@/services/api/categories.service";
@@ -12,22 +13,7 @@ async function CategoriesSection() {
     return (
       <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6 space-y-2 xl:space-y-0">
         {categoriesData.data.map((cat, index) => (
-          <Link key={index} href={cat.name.toLowerCase()}>
-            <div className=" space-y-1">
-              <Image
-                width={500}
-                height={500}
-                loading="lazy"
-                className="object-contain rounded-m w-full h-80"
-                alt={cat.name}
-                src={cat.imageUrl}
-              />
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-primary font-semibold">{cat.name}</p>
-                <MoveRight className="size-4 text-primary" />
-              </div>
-            </div>
-          </Link>
+          <CategoryCard key={index} name={cat.name} imageUrl={cat.imageUrl}/>
         ))}
       </div>
     );

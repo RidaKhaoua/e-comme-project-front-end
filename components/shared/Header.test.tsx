@@ -46,7 +46,7 @@ describe("Test Header", () => {
       isLoading: false,
     } as ReturnType<typeof useAuth>);
     render(<Header />);
-    expect(screen.getByText(/complimentary shipping on orders over 150\$/i));
+    expect(screen.getByText(/complimentary shipping on orders over 150\$/i)).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /stillmark/i }),
     ).toBeInTheDocument();
